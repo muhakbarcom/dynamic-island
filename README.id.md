@@ -1,14 +1,23 @@
-# Dynamic Island
+# Dynamic Island untuk Windows
 
-[English](README.md)
+[English](README.md) · **Bahasa Indonesia**
 
-Dynamic island untuk Windows, dibuat dengan Rust, Win32, dan Direct2D.
+Dynamic Island gratis dan open source untuk Windows. Notifikasi Windows tampil di island kecil di atas layar, menggantikan banner bawaan di pojok. Satu file exe portabel sekitar 400 KB, tanpa instalasi, dibuat dengan Rust.
 
-Notif Windows yang baru masuk tampil di island di atas layar, menggantikan banner bawaannya. Sorot tepi atas layar untuk melihat jam, baterai, dan lagu yang lagi diputar.
+**[Download untuk Windows](https://github.com/muhakbarcom/dynamic-island/releases/latest/download/dynamic-island.exe)** · [Halaman web](https://muhakbarcom.github.io/dynamic-island/id/)
 
 Dites di Windows 10 64-bit berbahasa Inggris. Belum dites di Windows 11. Teks di aplikasinya berbahasa Inggris.
 
-![Notif di island](docs/id/notif.png)
+![Notifikasi Windows di dynamic island di atas layar](docs/id/notif.png)
+
+## Fitur
+
+- **Notifikasi Windows di island**, lengkap dengan ikon aplikasinya. Klik untuk membuka aplikasinya, sorot untuk membaca lebih lengkap.
+- **Kontrol media**: lihat lagu atau video yang lagi diputar, lalu jeda, putar, atau lewati.
+- **Jam, tanggal, dan baterai** saat tepi atas layar disorot.
+- **Mengikuti Focus Assist**: island ikut diam saat Windows senyap.
+- **Setelan Windows tetap utuh**: banner bawaan hanya digeser keluar layar, dan balik lagi begitu island ditutup.
+- **Privat**: isi notifikasi hanya ditampilkan, tidak disimpan atau dikirim ke mana pun.
 
 ## Pasang
 

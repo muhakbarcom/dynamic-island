@@ -1,16 +1,27 @@
-# Dynamic Island
+# Dynamic Island for Windows
 
-[Bahasa Indonesia](README.id.md)
+**English** · [Bahasa Indonesia](README.id.md)
 
-A dynamic island for Windows, built with Rust, Win32, and Direct2D.
+A free, open-source Dynamic Island for Windows. It shows your Windows notifications in a small notch-style island at the top of the screen, instead of the built-in banner in the corner. One portable exe of about 400 KB, no installer, built with Rust.
 
-New Windows notifications appear in an island at the top of the screen instead of the built-in banner. Hover the top edge to see the clock, the battery, and the song that is playing.
+**[Download for Windows](https://github.com/muhakbarcom/dynamic-island/releases/latest/download/dynamic-island.exe)** · [Website](https://muhakbarcom.github.io/dynamic-island/)
+
+![A Windows notification shown in a dynamic island at the top of the screen](docs/notif.png)
+
+## Features
+
+- **Windows notifications in the island**, with the app's icon. Click one to open its app, hover to read more.
+- **Media controls**: see the song or video that is playing, then pause, play, or skip it.
+- **Clock, date, and battery** when you hover the top edge of the screen.
+- **Follows Focus Assist**: the island stays quiet when Windows does.
+- **Leaves your Windows settings alone**: the built-in notification banner is only moved off screen, and comes back when you close the island.
+- **Private**: notifications are only displayed, never saved or sent anywhere.
+
+![The dynamic island panel with the clock, battery, and media controls](docs/panel.png)
 
 Tested on 64-bit Windows 10 in English. Not tested on Windows 11.
 
-![A notification in the island](docs/notif.png)
-
-## Install
+## Install Dynamic Island on Windows
 
 1. Download `dynamic-island.exe` from the [website](https://muhakbarcom.github.io/dynamic-island/) or from Releases, and put it in its own folder. Your choices are saved in a `data` folder next to it.
 2. Run it. The file is not signed yet, so Windows may show a SmartScreen warning. Choose **More info**, then **Run anyway**.
@@ -42,7 +53,7 @@ Windows has no official way to ask for this state, so the island reads it from W
 
 Windows must allow apps to read notifications: Settings > Privacy > Notifications. If access is denied, the island says so, and its right-click menu gets a **Notification access** item. Notifications are only displayed, never saved or sent anywhere.
 
-## Build
+## Build from source
 
 Needs [Rust](https://rustup.rs) with the MSVC toolchain.
 
