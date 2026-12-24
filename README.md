@@ -6,6 +6,11 @@ Notif Windows yang baru masuk tampil di island di atas layar, menggantikan banne
 
 Dites di Windows 10 64-bit berbahasa Inggris. Belum dites di Windows 11.
 
+## Pasang
+
+1. Unduh `dynamic-island.exe` dari halaman Releases repo ini, lalu taruh di folder tersendiri. Pilihan disimpan di folder `data` di sebelah file itu.
+2. Jalankan. File ini belum ditandatangani, jadi Windows bisa menampilkan peringatan SmartScreen. Pilih **More info**, lalu **Run anyway**.
+
 ## Cara pakai
 
 - Tempelkan kursor ke tepi paling atas layar utama, di bagian tengah: island muncul dengan jam, tanggal, baterai (kalau PC-nya punya), dan lagu atau video yang lagi diputar atau dijeda.
@@ -38,6 +43,10 @@ cargo build --release
 ```
 
 Hasilnya `target/release/dynamic-island.exe`.
+
+## Rilis
+
+Naikkan `version` di `Cargo.toml`, jalankan `cargo build` supaya `Cargo.lock` ikut, commit, lalu push tag dengan versi yang sama, misalnya `v0.1.0`. GitHub Actions menjalankan test, membuat exe, dan menerbitkannya.
 
 ## Isi kode
 
