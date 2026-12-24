@@ -56,7 +56,7 @@ impl Canvas {
     fn family(&self, name: PCWSTR, size: f32, bold: bool) -> Result<IDWriteTextFormat> {
         unsafe {
             let weight = if bold { DWRITE_FONT_WEIGHT_SEMI_BOLD } else { DWRITE_FONT_WEIGHT_NORMAL };
-            let f = self.write.CreateTextFormat(name, None, weight, DWRITE_FONT_STYLE_NORMAL, DWRITE_FONT_STRETCH_NORMAL, size, w!("id-ID"))?;
+            let f = self.write.CreateTextFormat(name, None, weight, DWRITE_FONT_STYLE_NORMAL, DWRITE_FONT_STRETCH_NORMAL, size, w!("en-US"))?;
             let sign = self.write.CreateEllipsisTrimmingSign(&f)?;
             f.SetTrimming(&DWRITE_TRIMMING { granularity: DWRITE_TRIMMING_GRANULARITY_CHARACTER, ..Default::default() }, &sign)?;
             Ok(f)

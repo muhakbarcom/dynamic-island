@@ -29,4 +29,4 @@ jobs:
           sha256sum dynamic-island.exe > dynamic-island.exe.sha256
           gh release create "$GITHUB_REF_NAME" dynamic-island.exe dynamic-island.exe.sha256 \
             --repo "$GITHUB_REPOSITORY" --title "Dynamic Island $GITHUB_REF_NAME" \
-            --notes "Taruh dynamic-island.exe di folder tersendiri, lalu jalankan. Khusus Windows 64-bit."
+            --notes "Put dynamic-island.exe in its own folder, then run it. For 64-bit Windows only."

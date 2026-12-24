@@ -40,12 +40,12 @@ impl Battery {
 
     pub fn label(&self) -> String {
         match self.power {
-            Power::Charging => "Mengisi".into(),
-            Power::Plugged if self.percent == 100 => "Penuh".into(),
-            Power::Plugged => "Dicolok".into(),
-            Power::Draining(None) => "Baterai".into(),
-            Power::Draining(Some(m)) if m < 60 => format!("Sisa {m} mnt"),
-            Power::Draining(Some(m)) => format!("Sisa {} j {} m", m / 60, m % 60),
+            Power::Charging => "Charging".into(),
+            Power::Plugged if self.percent == 100 => "Full".into(),
+            Power::Plugged => "Plugged in".into(),
+            Power::Draining(None) => "Battery".into(),
+            Power::Draining(Some(m)) if m < 60 => format!("{m} min left"),
+            Power::Draining(Some(m)) => format!("{} h {} m left", m / 60, m % 60),
         }
     }
 }
@@ -68,12 +68,12 @@ mod tests {
     #[test]
     fn labels_say_what_the_battery_is_doing() {
         let label = |p, f, n, s| made(p, f, n, s).unwrap().label();
-        assert_eq!(label(1, 8, 60, u32::MAX), "Mengisi");
-        assert_eq!(label(1, 1, 80, u32::MAX), "Dicolok");
-        assert_eq!(label(1, 1, 100, u32::MAX), "Penuh");
-        assert_eq!(label(0, 0, 50, u32::MAX), "Baterai");
-        assert_eq!(label(0, 0, 50, 7830), "Sisa 2 j 10 m");
-        assert_eq!(label(0, 2, 15, 1500), "Sisa 25 mnt");
+        assert_eq!(label(1, 8, 60, u32::MAX), "Charging");
+        assert_eq!(label(1, 1, 80, u32::MAX), "Plugged in");
+        assert_eq!(label(1, 1, 100, u32::MAX), "Full");
+        assert_eq!(label(0, 0, 50, u32::MAX), "Battery");
+        assert_eq!(label(0, 0, 50, 7830), "2 h 10 m left");
+        assert_eq!(label(0, 2, 15, 1500), "25 min left");
     }
 
     #[test]

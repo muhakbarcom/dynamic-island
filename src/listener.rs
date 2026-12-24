@@ -215,12 +215,12 @@ mod tests {
 
     #[test]
     fn first_line_is_the_title_and_the_rest_the_body() {
-        assert_eq!(made(&["Rina", "Halo", "Lagi di mana?"]), Some(("Rina".into(), "Halo\nLagi di mana?".into())));
+        assert_eq!(made(&["Rina", "Hi", "Where are you?"]), Some(("Rina".into(), "Hi\nWhere are you?".into())));
     }
 
     #[test]
     fn blank_lines_are_skipped_and_an_empty_notice_dropped() {
-        assert_eq!(made(&["", " Judul\nbaru "]), Some(("Judul baru".into(), "".into())));
+        assert_eq!(made(&["", " New\ntitle "]), Some(("New title".into(), "".into())));
         assert_eq!(made(&["", "  "]), None);
     }
 

@@ -72,8 +72,8 @@ pub fn idle_size(battery: bool, song: bool) -> (f32, f32) {
 
 pub fn idle(c: &Canvas, f: &Fonts, r: Rect, battery: Option<Battery>, song: Option<&Song>, hot: Option<Button>) -> Result<()> {
     let t = unsafe { GetLocalTime() };
-    const DAYS: [&str; 7] = ["Minggu", "Senin", "Selasa", "Rabu", "Kamis", "Jumat", "Sabtu"];
-    const MONTHS: [&str; 12] = ["Januari", "Februari", "Maret", "April", "Mei", "Juni", "Juli", "Agustus", "September", "Oktober", "November", "Desember"];
+    const DAYS: [&str; 7] = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
+    const MONTHS: [&str; 12] = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
     let date = format!("{}, {} {}", DAYS[t.wDayOfWeek as usize % 7], t.wDay, MONTHS[(t.wMonth as usize).clamp(1, 12) - 1]);
     if let Some(s) = song {
         let cover = Rect { x: r.x + 22.0, y: r.y + IDLE.1 - 2.0, w: 40.0, h: 40.0 };
@@ -97,7 +97,7 @@ pub fn idle(c: &Canvas, f: &Fonts, r: Rect, battery: Option<Battery>, song: Opti
     }
     let mid = r.y + IDLE.1 / 2.0;
     let clock = Rect { w: if battery.is_some() { r.w - 108.0 } else { r.w }, ..r };
-    c.label(&format!("{:02}.{:02}", t.wHour, t.wMinute), &f.clock, Rect { y: mid - 28.0, h: 36.0, ..clock }, WHITE)?;
+    c.label(&format!("{:02}:{:02}", t.wHour, t.wMinute), &f.clock, Rect { y: mid - 28.0, h: 36.0, ..clock }, WHITE)?;
     c.label(&date, &f.small, Rect { y: mid + 7.0, h: 18.0, ..clock }, SOFT)?;
     let Some(b) = battery else { return Ok(()) };
 
@@ -122,7 +122,7 @@ pub fn notice(c: &Canvas, f: &Fonts, r: Rect, n: &Notice, waiting: usize, expand
     }
 
     let (x, w) = (icon.x + ICON + 12.0, body_width(r.w));
-    let more = if waiting > 0 { format!("{}  ·  {waiting} lagi", n.app) } else { n.app.clone() };
+    let more = if waiting > 0 { format!("{}  ·  {waiting} more", n.app) } else { n.app.clone() };
     c.text(&more, &f.small, Rect { x, y: r.y + 12.0, w, h: 17.0 }, SOFT)?;
     c.text(&n.title, &f.bold, Rect { x, y: r.y + 30.0, w, h: 20.0 }, WHITE)?;
     let below = if expanded { CLOSE_ROW } else { 10.0 };
@@ -130,7 +130,7 @@ pub fn notice(c: &Canvas, f: &Fonts, r: Rect, n: &Notice, waiting: usize, expand
     if expanded {
         let b = button(r, Button::Close);
         c.fill(b, 14.0, if hot == Some(Button::Close) { 0xFF48484E } else { 0xFF2C2C30 });
-        c.label("Tutup", &f.small, b, WHITE)?;
+        c.label("Close", &f.small, b, WHITE)?;
     }
     Ok(())
 }

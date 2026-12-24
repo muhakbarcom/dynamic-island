@@ -195,11 +195,11 @@ impl App {
             match e {
                 listener::Event::Notice(_) if self.quiet => {} // it waits in the action center
                 listener::Event::Notice(n) => self.notify(n),
-                listener::Event::NotOpened(app) => self.notify(own_notice(&format!("{app} tidak bisa dibuka"), "Coba buka dari pusat notifikasi.")),
+                listener::Event::NotOpened(app) => self.notify(own_notice(&format!("{app} could not be opened"), "Try opening it from the action center.")),
                 listener::Event::Access(on) => {
                     self.access = on;
                     self.apply_banner();
-                    if !on { self.notify(own_notice("Belum bisa membaca notif", "Klik kanan island ini, pilih Izin notifikasi, lalu nyalakan aksesnya.")); }
+                    if !on { self.notify(own_notice("No access to notifications", "Right-click this island, choose Notification access, then turn it on.")); }
                 }
             }
         }
@@ -233,7 +233,7 @@ impl App {
         }
     }
 
-    fn welcome(&mut self) { self.notify(own_notice("Sudah aktif", "Sorot tepi atas layar untuk membuka.")); }
+    fn welcome(&mut self) { self.notify(own_notice("Up and running", "Hover the top edge of the screen to open.")); }
 
     /// Without access the island shows nothing, so the Windows banner must stay. The same goes for what Focus Assist
     /// still lets through, such as alarms.
@@ -243,7 +243,7 @@ impl App {
         self.hide_banner = !self.hide_banner;
         self.apply_banner();
         if save_hide_banner(self.hide_banner).is_err() {
-            self.notify(own_notice("Pilihan belum tersimpan", "Berlaku sampai aplikasi ditutup, karena folder data tidak bisa ditulis."));
+            self.notify(own_notice("Choice not saved", "It lasts until the app closes, because the data folder is not writable."));
         }
     }
 
@@ -369,11 +369,11 @@ fn show_menu(hwnd: HWND) -> Result<()> {
     let check = |on| if on { MF_CHECKED } else { MF_UNCHECKED };
     let picked = unsafe {
         let menu = CreatePopupMenu()?;
-        if !access { AppendMenuW(menu, MF_STRING, MENU_ACCESS, w!("Izin notifikasi..."))?; }
-        AppendMenuW(menu, check(hidden), MENU_BANNER, w!("Sembunyikan banner Windows"))?;
-        AppendMenuW(menu, check(startup), MENU_STARTUP, w!("Nyala bareng Windows"))?;
+        if !access { AppendMenuW(menu, MF_STRING, MENU_ACCESS, w!("Notification access..."))?; }
+        AppendMenuW(menu, check(hidden), MENU_BANNER, w!("Hide the Windows banner"))?;
+        AppendMenuW(menu, check(startup), MENU_STARTUP, w!("Start with Windows"))?;
         AppendMenuW(menu, MF_SEPARATOR, 0, None)?;
-        AppendMenuW(menu, MF_STRING, MENU_QUIT, w!("Tutup Dynamic Island"))?;
+        AppendMenuW(menu, MF_STRING, MENU_QUIT, w!("Quit Dynamic Island"))?;
         let mut p = POINT::default();
         let _ = GetCursorPos(&mut p);
         let _ = SetForegroundWindow(hwnd); // otherwise the menu does not close on an outside click
@@ -385,7 +385,7 @@ fn show_menu(hwnd: HWND) -> Result<()> {
     match picked {
         MENU_BANNER => { with(|a| a.toggle_banner()); }
         MENU_STARTUP => if !startup::set(!startup) {
-            with(|a| a.notify(own_notice("Pilihan gagal disimpan", "Pengaturan nyala bareng Windows tidak bisa diubah.")));
+            with(|a| a.notify(own_notice("Choice not saved", "Starting with Windows could not be changed.")));
         },
         MENU_ACCESS => { unsafe { ShellExecuteW(None, w!("open"), w!("ms-settings:privacy-notifications"), None, None, SW_SHOWNORMAL) }; }
         MENU_QUIT => unsafe { DestroyWindow(hwnd)? },

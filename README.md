@@ -6,7 +6,7 @@ A dynamic island for Windows, built with Rust, Win32, and Direct2D.
 
 New Windows notifications appear in an island at the top of the screen instead of the built-in banner. Hover the top edge to see the clock, the battery, and the song that is playing.
 
-Tested on 64-bit Windows 10 in English. Not tested on Windows 11. The app's own menu, dates, and messages are in Indonesian for now.
+Tested on 64-bit Windows 10 in English. Not tested on Windows 11.
 
 ![A notification in the island](docs/notif.png)
 
@@ -22,11 +22,11 @@ Tested on 64-bit Windows 10 in English. Not tested on Windows 11. The app's own 
 - Click a notification: opens its app, or switches to its window if it is already open. The notification also leaves the action center. This opens the app, not a specific chat or page.
 - Hover a notification: shows more of its text and keeps it there. Otherwise it leaves after 5 seconds.
 - Right-click the island, or click its tray icon: the menu, including closing the app.
-- **Nyala bareng Windows** (start with Windows) in that menu is off at first. If you move the exe, turn it on again from the new place.
+- **Start with Windows** in that menu is off at first. If you move the exe, turn it on again from the new place.
 
 ## The Windows banner
 
-No Windows setting is changed. The banner returns by itself when the island closes, or with the next notification if the island crashes. To keep the banner, right-click and untick **Sembunyikan banner Windows** (hide the Windows banner). The choice is saved in the `data` folder next to the exe.
+No Windows setting is changed. The banner returns by itself when the island closes, or with the next notification if the island crashes. To keep the banner, right-click and untick **Hide the Windows banner**. The choice is saved in the `data` folder next to the exe.
 
 - Buttons on the banner (Reply, Answer) are hidden with it, because the island does not have them yet.
 - Only Windows in English is recognized. In other languages the banner stays visible.
@@ -40,7 +40,7 @@ Windows has no official way to ask for this state, so the island reads it from W
 
 ## Permission
 
-Windows must allow apps to read notifications: Settings > Privacy > Notifications. If access is denied, the island says so, and its right-click menu gets an **Izin notifikasi** (notification access) item. Notifications are only displayed, never saved or sent anywhere.
+Windows must allow apps to read notifications: Settings > Privacy > Notifications. If access is denied, the island says so, and its right-click menu gets a **Notification access** item. Notifications are only displayed, never saved or sent anywhere.
 
 ## Build
 

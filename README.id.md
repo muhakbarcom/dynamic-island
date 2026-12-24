@@ -6,7 +6,7 @@ Dynamic island untuk Windows, dibuat dengan Rust, Win32, dan Direct2D.
 
 Notif Windows yang baru masuk tampil di island di atas layar, menggantikan banner bawaannya. Sorot tepi atas layar untuk melihat jam, baterai, dan lagu yang lagi diputar.
 
-Dites di Windows 10 64-bit berbahasa Inggris. Belum dites di Windows 11.
+Dites di Windows 10 64-bit berbahasa Inggris. Belum dites di Windows 11. Teks di aplikasinya berbahasa Inggris.
 
 ![Notif di island](docs/id/notif.png)
 
@@ -22,11 +22,11 @@ Dites di Windows 10 64-bit berbahasa Inggris. Belum dites di Windows 11.
 - Klik notif: buka aplikasinya, atau pindah ke jendelanya kalau sudah terbuka. Notifnya juga hilang dari pusat notifikasi. Yang dibuka aplikasinya, bukan chat atau halaman tertentu.
 - Sorot notif: teks lengkap tampil dan notif tidak hilang selama disorot. Tanpa disorot, notif hilang setelah 5 detik.
 - Klik kanan island, atau klik ikon tray: menu, termasuk tutup aplikasi.
-- **Nyala bareng Windows** di menu itu: mati sejak awal, nyalakan kalau perlu. Kalau exe dipindah, nyalakan lagi dari tempat barunya.
+- **Start with Windows** (nyala bareng Windows) di menu itu: mati sejak awal, nyalakan kalau perlu. Kalau exe dipindah, nyalakan lagi dari tempat barunya.
 
 ## Banner Windows
 
-Tidak ada setelan Windows yang diubah. Banner balik sendiri begitu island ditutup, atau di notif berikutnya kalau island crash. Matikan lewat klik kanan > **Sembunyikan banner Windows**; pilihannya disimpan di folder `data` di sebelah exe.
+Tidak ada setelan Windows yang diubah. Banner balik sendiri begitu island ditutup, atau di notif berikutnya kalau island crash. Matikan lewat klik kanan > **Hide the Windows banner** (sembunyikan banner Windows); pilihannya disimpan di folder `data` di sebelah exe.
 
 - Tombol di banner (Balas, Angkat) ikut tersembunyi, karena island belum punya tombol itu.
 - Baru mengenali Windows berbahasa Inggris. Di bahasa lain banner tetap tampil.
@@ -40,7 +40,7 @@ Windows tidak punya cara resmi untuk menanyakan status ini, jadi island membacan
 
 ## Izin
 
-Windows harus mengizinkan aplikasi membaca notif: Settings > Privacy > Notifications. Kalau ditolak, island memberi tahu dan menu klik kanan punya pilihan **Izin notifikasi**. Isi notif hanya ditampilkan, tidak disimpan atau dikirim ke mana pun.
+Windows harus mengizinkan aplikasi membaca notif: Settings > Privacy > Notifications. Kalau ditolak, island memberi tahu dan menu klik kanan punya pilihan **Notification access** (izin notifikasi). Isi notif hanya ditampilkan, tidak disimpan atau dikirim ke mana pun.
 
 ## Build
 
