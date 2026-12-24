@@ -63,3 +63,7 @@ Naikkan `version` di `Cargo.toml`, jalankan `cargo build` supaya `Cargo.lock` ik
 - `src/startup.rs`: nyala bareng Windows.
 - `src/banner.rs`: menggeser banner Windows keluar layar.
 - `src/main.rs`: jendela, mouse, tray. Semua notif masuk lewat `App::notify`.
+
+## Lisensi
+
+[MIT](LICENSE)
