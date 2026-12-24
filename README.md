@@ -6,9 +6,11 @@ Notif Windows yang baru masuk tampil di island di atas layar, menggantikan banne
 
 Dites di Windows 10 64-bit berbahasa Inggris. Belum dites di Windows 11.
 
+![Notif di island](docs/notif.png)
+
 ## Pasang
 
-1. Unduh `dynamic-island.exe` dari halaman Releases repo ini, lalu taruh di folder tersendiri. Pilihan disimpan di folder `data` di sebelah file itu.
+1. Unduh `dynamic-island.exe` dari [halaman webnya](https://muhakbarcom.github.io/dynamic-island/) atau dari Releases, lalu taruh di folder tersendiri. Pilihan disimpan di folder `data` di sebelah file itu.
 2. Jalankan. File ini belum ditandatangani, jadi Windows bisa menampilkan peringatan SmartScreen. Pilih **More info**, lalu **Run anyway**.
 
 ## Cara pakai
@@ -50,6 +52,7 @@ Naikkan `version` di `Cargo.toml`, jalankan `cargo build` supaya `Cargo.lock` ik
 
 ## Isi kode
 
+- `docs/`: halaman web, tampil lewat GitHub Pages.
 - `src/island.rs`: apa yang tampil dan kapan (sorot, antrean, waktu), plus pegas animasi. Bisa dites tanpa Windows.
 - `src/view.rs`: tampilan dan ukuran.
 - `src/canvas.rs`: gambar Direct2D ke jendela transparan.
