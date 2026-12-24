@@ -30,6 +30,12 @@ Tidak ada setelan Windows yang diubah. Banner balik sendiri begitu island ditutu
 - Baru mengenali Windows berbahasa Inggris. Di bahasa lain banner tetap tampil.
 - Kalau izin membaca notif dimatikan, banner tampil lagi.
 
+## Focus Assist
+
+Selama Focus Assist nyala, island tidak menampilkan notif. Notif yang tetap diloloskan Windows, seperti alarm atau aplikasi prioritas, muncul sebagai banner biasa. Yang terlewat ada di pusat notifikasi dan tidak ditampilkan ulang. Panel jam dan lagu tetap bisa dibuka.
+
+Windows tidak punya cara resmi untuk menanyakan status ini, jadi island membacanya dari status internal Windows. Kalau tidak terbaca, notif tampil seperti biasa.
+
 ## Izin
 
 Windows harus mengizinkan aplikasi membaca notif: Settings > Privacy > Notifications. Kalau ditolak, island memberi tahu dan menu klik kanan punya pilihan **Izin notifikasi**. Isi notif hanya ditampilkan, tidak disimpan atau dikirim ke mana pun.
@@ -60,6 +66,7 @@ Naikkan `version` di `Cargo.toml`, jalankan `cargo build` supaya `Cargo.lock` ik
 - `src/open.rs`: membuka aplikasi asal notif.
 - `src/song.rs`: apa yang lagi diputar dan tombolnya, lewat info media Windows.
 - `src/battery.rs`: status baterai.
+- `src/quiet.rs`: membaca status Focus Assist.
 - `src/startup.rs`: nyala bareng Windows.
 - `src/banner.rs`: menggeser banner Windows keluar layar.
 - `src/main.rs`: jendela, mouse, tray. Semua notif masuk lewat `App::notify`.

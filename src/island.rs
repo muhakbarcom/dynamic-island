@@ -54,6 +54,9 @@ impl Island {
         if self.current.is_none() { self.next(); }
     }
 
+    /// The current notice still gets its time.
+    pub fn drop_waiting(&mut self) { self.queue.clear(); }
+
     /// Closes the current notice and shows the next one, if any.
     pub fn next(&mut self) {
         self.current = self.queue.pop_front();
@@ -163,6 +166,17 @@ mod tests {
         run(&mut i, true, 60_000);
         assert_eq!(i.view(), View::Notice { id: 1, expanded: true });
         run(&mut i, false, 6000);
+        assert_eq!(i.view(), View::Hidden);
+    }
+
+    #[test]
+    fn going_quiet_finishes_the_current_notice_only() {
+        let mut i = Island::default();
+        i.push(notice("a"));
+        i.push(notice("b"));
+        i.drop_waiting();
+        assert_eq!(title(&i), "a");
+        run(&mut i, false, 5000);
         assert_eq!(i.view(), View::Hidden);
     }
 

@@ -6,6 +6,7 @@ mod canvas;
 mod island;
 mod listener;
 mod open;
+mod quiet;
 mod song;
 mod startup;
 mod view;
@@ -49,6 +50,8 @@ struct App {
     report: Sender<listener::Event>,
     access: bool,
     hide_banner: bool,
+    /// Focus Assist is on.
+    quiet: bool,
     at: POINT,
     scale: f32,
     w: Spring,
@@ -112,7 +115,7 @@ impl App {
         let (report, events) = listener::start();
         let (player, songs) = song::start();
         Ok(App {
-            hwnd, fonts: Fonts::new(&canvas)?, canvas, island: Island::default(), events, report, access: true, hide_banner: load_hide_banner(), at: POINT::default(), scale: 1.0,
+            hwnd, fonts: Fonts::new(&canvas)?, canvas, island: Island::default(), events, report, access: true, hide_banner: load_hide_banner(), quiet: quiet::is_on(), at: POINT::default(), scale: 1.0,
             w: Spring::new(view::SMALL.0), h: Spring::new(view::SMALL.1), drop: Spring::new(0.0),
             drawn: View::Hidden, drawn_notice: None, fade: 0.0, hot: None, pressed: None,
             animating: false, animations_on: true, menu_open: false, minute: 0, battery: Battery::read(), song: None, songs, player, panel_open: false, last_tick: now, last_frame: now,
@@ -182,8 +185,15 @@ impl App {
     fn poll(&mut self) {
         let dt = self.last_tick.elapsed().min(Duration::from_millis(500)); // the PC may have been asleep
         self.last_tick = Instant::now();
+        let quiet = quiet::is_on();
+        if quiet != self.quiet {
+            self.quiet = quiet;
+            self.apply_banner();
+            if quiet { self.island.drop_waiting(); }
+        }
         while let Ok(e) = self.events.try_recv() {
             match e {
+                listener::Event::Notice(_) if self.quiet => {} // it waits in the action center
                 listener::Event::Notice(n) => self.notify(n),
                 listener::Event::NotOpened(app) => self.notify(own_notice(&format!("{app} tidak bisa dibuka"), "Coba buka dari pusat notifikasi.")),
                 listener::Event::Access(on) => {
@@ -225,8 +235,9 @@ impl App {
 
     fn welcome(&mut self) { self.notify(own_notice("Sudah aktif", "Sorot tepi atas layar untuk membuka.")); }
 
-    /// Without access the island shows nothing, so the Windows banner must stay.
-    fn apply_banner(&self) { banner::hide(self.hide_banner && self.access); }
+    /// Without access the island shows nothing, so the Windows banner must stay. The same goes for what Focus Assist
+    /// still lets through, such as alarms.
+    fn apply_banner(&self) { banner::hide(self.hide_banner && self.access && !self.quiet); }
 
     fn toggle_banner(&mut self) {
         self.hide_banner = !self.hide_banner;
