@@ -1,15 +1,18 @@
 <!doctype html>
-<html lang="id">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Dynamic Island: notif Windows di atas layar</title>
-<meta name="description" content="Notif Windows tampil di pulau kecil di atas layar. Satu file kecil, tanpa instalasi, gratis.">
-<meta property="og:title" content="Dynamic Island: notif Windows di atas layar">
-<meta property="og:description" content="Satu file kecil, tanpa instalasi, gratis.">
+<title>Dynamic Island: Windows notifications at the top of your screen</title>
+<meta name="description" content="Windows notifications in a small island at the top of your screen. One small file, no installation, free.">
+<meta property="og:title" content="Dynamic Island: Windows notifications at the top of your screen">
+<meta property="og:description" content="One small file, no installation, free.">
 <meta property="og:image" content="https://muhakbarcom.github.io/dynamic-island/og.jpg">
 <meta property="og:url" content="https://muhakbarcom.github.io/dynamic-island/">
 <meta name="color-scheme" content="light dark">
+<link rel="alternate" hreflang="en" href="https://muhakbarcom.github.io/dynamic-island/">
+<link rel="alternate" hreflang="id" href="https://muhakbarcom.github.io/dynamic-island/id/">
+<link rel="alternate" hreflang="x-default" href="https://muhakbarcom.github.io/dynamic-island/">
 <link rel="icon" href="data:,">
 <style>
 /* Radius: buttons are pills, everything else 16px. */
@@ -32,7 +35,7 @@ img { display: block; width: 100%; height: auto; }
 /* The top of a screen, with the island hanging from its edge. */
 .screen { border-radius: 16px; overflow: hidden; padding: 1rem 1rem 0; background: linear-gradient(120deg, #233a5c, #be5c4a 55%, #f4b270); }
 .screen img { margin-inline: auto; }
-nav { display: flex; align-items: center; justify-content: space-between; height: 64px; }
+nav { display: flex; align-items: center; justify-content: space-between; height: 64px; white-space: nowrap; }
 nav b { font-weight: 650; }
 nav div { display: flex; gap: 1.5rem; }
 .hero { padding: 3rem 0 5rem; }
@@ -70,6 +73,7 @@ code { font-family: Consolas, monospace; font-size: .95em; }
   .hero { padding: 1.75rem 0 3rem; }
   section { padding: 3.5rem 0; }
 }
+@media (max-width: 479px) { nav a[href^="#"] { display: none; } }
 @media (prefers-reduced-motion: no-preference) {
   .hero img { animation: drop .9s cubic-bezier(.16, 1, .3, 1) both; }
   @keyframes drop { from { transform: translateY(-110%); } }
@@ -78,61 +82,62 @@ code { font-family: Consolas, monospace; font-size: .95em; }
 </style>
 </head>
 <body>
-<nav class="wrap" aria-label="Utama">
+<nav class="wrap" aria-label="Main">
   <b>Dynamic Island</b>
-  <div><a href="#pasang">Cara pasang</a><a href="https://github.com/muhakbarcom/dynamic-island">GitHub</a></div>
+  <div><a href="id/" lang="id" hreflang="id">Indonesia</a><a href="#install">Install</a><a href="https://github.com/muhakbarcom/dynamic-island">GitHub</a></div>
 </nav>
 <main>
   <div class="hero wrap">
-    <h1>Dynamic island untuk Windows</h1>
-    <p>Notif baru turun dari tepi atas layar, menggantikan banner di pojok. Gratis, satu file kecil, tanpa instalasi.</p>
+    <h1>Dynamic island for Windows</h1>
+    <p>New notifications drop from the top edge of your screen instead of popping up in the corner. Free, one small file, no installation.</p>
     <div class="actions">
-      <a class="button" href="https://github.com/muhakbarcom/dynamic-island/releases/latest/download/dynamic-island.exe">Download untuk Windows</a>
+      <a class="button" href="https://github.com/muhakbarcom/dynamic-island/releases/latest/download/dynamic-island.exe">Download for Windows</a>
     </div>
-    <div class="screen"><img src="notif.png" width="1152" height="246" alt="Island hitam di atas layar menampilkan notif dari Kalender: Rapat mingguan, mulai 10 menit lagi di ruang lantai 2."></div>
+    <div class="screen"><img src="notif.png" width="1152" height="246" alt="A black island at the top of the screen showing a Calendar notification: Weekly meeting, starts in 10 minutes, room on floor 2."></div>
   </div>
 
   <section class="wrap panel">
     <div>
-      <h2>Jam, baterai, dan lagu</h2>
-      <p>Tempelkan kursor ke tengah tepi atas layar. Panelnya turun, lalu hilang lagi begitu kursor pergi.</p>
-      <p>Lagu atau video yang lagi diputar bisa dijeda atau dilewati dari sana, selama pemutarnya mendukung.</p>
+      <h2>Clock, battery, and music</h2>
+      <p>Rest your cursor on the middle of the top edge. The panel drops down, then leaves when your cursor does.</p>
+      <p>Pause or skip the song or video that is playing right from there, as long as its player supports it.</p>
     </div>
-    <div class="screen"><img src="panel.png" width="972" height="396" loading="lazy" alt="Panel island berisi jam, tanggal, baterai 82 persen, dan lagu yang lagi diputar dengan tombol jeda dan berikutnya."></div>
+    <div class="screen"><img src="panel.png" width="972" height="396" loading="lazy" alt="The island panel with the time, the date in Indonesian, the battery at 82 percent, and the current song with pause and next buttons."></div>
   </section>
 
   <section class="use">
     <div class="wrap">
-      <h2>Cara pakainya</h2>
+      <h2>How to use it</h2>
       <div class="gestures">
-        <div><h3>Klik notif untuk membuka</h3><p>Aplikasinya terbuka, atau jendelanya maju ke depan kalau sudah terbuka.</p></div>
-        <div><h3>Sorot untuk membaca</h3><p>Teksnya tampil lebih lengkap dan notif tidak hilang selama disorot. Tanpa disorot, notif hilang setelah 5 detik.</p></div>
-        <div><h3>Notif antre rapi</h3><p>Kalau masuk beberapa sekaligus, island menampilkannya satu per satu.</p></div>
-        <div><h3>Klik kanan untuk menu</h3><p>Nyala bareng Windows, banner Windows, dan tutup aplikasi.</p></div>
-        <div><h3>Setelan Windows tetap utuh</h3><p>Banner bawaan cuma digeser keluar layar, dan balik lagi begitu island ditutup.</p></div>
+        <div><h3>Click a notification to open it</h3><p>Its app opens, or its window comes to the front if it is already open.</p></div>
+        <div><h3>Hover to read</h3><p>You see more of the text, and the notification stays while you hover. Otherwise it leaves after 5 seconds.</p></div>
+        <div><h3>One at a time</h3><p>When several arrive together, the island shows them one after another.</p></div>
+        <div><h3>Right-click for the menu</h3><p>Start with Windows, hide the Windows banner, or close the app.</p></div>
+        <div><h3>Your Windows settings stay as they are</h3><p>The built-in banner is only moved off screen, and returns when you close the island.</p></div>
       </div>
     </div>
   </section>
 
-  <section class="wrap install" id="pasang">
-    <h2>Cara pasang</h2>
+  <section class="wrap install" id="install">
+    <h2>Install</h2>
     <ol>
-      <li><h3>Pindahkan ke folder tersendiri</h3><p>Island menyimpan pilihan di sebelah filenya, jadi jangan dibiarkan di folder Downloads.</p></li>
-      <li><h3>Buka <code>dynamic-island.exe</code></h3><p>Windows bisa menampilkan peringatan karena file ini belum ditandatangani. Pilih More info, lalu Run anyway. Kalau ragu, <a href="https://github.com/muhakbarcom/dynamic-island">periksa kodenya</a> dulu.</p></li>
-      <li><h3>Izinkan membaca notif</h3><p>Kalau island bilang belum diizinkan, klik kanan island lalu pilih Izin notifikasi.</p></li>
+      <li><h3>Move it to its own folder</h3><p>The island saves your choices next to its file, so don't leave it in Downloads.</p></li>
+      <li><h3>Open <code>dynamic-island.exe</code></h3><p>Windows may show a warning because the file is not signed yet. Choose More info, then Run anyway. If you are unsure, <a href="https://github.com/muhakbarcom/dynamic-island">check the code</a> first.</p></li>
+      <li><h3>Allow it to read notifications</h3><p>If the island says it has no access, right-click it and choose <span lang="id">Izin notifikasi</span> (notification access).</p></li>
     </ol>
   </section>
 
   <section class="wrap questions">
-    <h2>Yang perlu diketahui</h2>
-    <details><summary>Jalan di Windows berapa?</summary><p>Sudah dites di Windows 10 64-bit berbahasa Inggris. Di Windows 11 belum dites.</p></details>
-    <details><summary>Banner Windows masih muncul?</summary><p>Island baru mengenali banner di Windows berbahasa Inggris. Di bahasa lain, notif tampil di island dan di banner. Cek juga pilihan Sembunyikan banner Windows di menu klik kanan.</p></details>
-    <details><summary>Bagaimana dengan tombol Balas atau Angkat?</summary><p>Island belum punya tombol itu. Kalau sering memakainya, matikan Sembunyikan banner Windows supaya banner aslinya tetap tampil.</p></details>
-    <details><summary>Bagaimana saat Focus Assist nyala?</summary><p>Island ikut diam. Notif yang tetap diloloskan Windows, seperti alarm, muncul sebagai banner biasa. Yang terlewat ada di pusat notifikasi.</p></details>
-    <details><summary>Apakah isi notif dikirim ke tempat lain?</summary><p>Tidak. Isi notif cuma ditampilkan, tidak disimpan dan tidak dikirim ke mana pun.</p></details>
-    <details><summary>Bagaimana cara menghapusnya?</summary><p>Klik kanan island, matikan Nyala bareng Windows, lalu pilih Tutup Dynamic Island. Setelah itu hapus foldernya.</p></details>
+    <h2>Good to know</h2>
+    <details><summary>Is the app in English?</summary><p>Not yet. Its menu, dates, and own messages are in Indonesian. Your notifications appear in whatever language they were sent in.</p></details>
+    <details><summary>Which Windows versions does it run on?</summary><p>It has been tested on 64-bit Windows 10 in English. It has not been tested on Windows 11.</p></details>
+    <details><summary>Still seeing the Windows banner?</summary><p>The island only recognizes the banner on Windows in English. In other languages, notifications appear in both places. Also check that <span lang="id">Sembunyikan banner Windows</span> (hide the Windows banner) is ticked in the right-click menu.</p></details>
+    <details><summary>What about Reply and Answer buttons?</summary><p>The island doesn't have them yet. If you use them often, untick <span lang="id">Sembunyikan banner Windows</span> to keep the original banner.</p></details>
+    <details><summary>What happens when Focus Assist is on?</summary><p>The island stays quiet too. Anything Windows still lets through, such as alarms, appears as a normal banner. The rest waits in the action center.</p></details>
+    <details><summary>Are my notifications sent anywhere?</summary><p>No. They are only displayed, never saved or sent anywhere.</p></details>
+    <details><summary>How do I remove it?</summary><p>Right-click the island, untick <span lang="id">Nyala bareng Windows</span> (start with Windows), then choose <span lang="id">Tutup Dynamic Island</span> (close). After that, delete its folder.</p></details>
   </section>
 </main>
-<footer><div class="wrap">Dibuat dengan Rust. <a href="https://github.com/muhakbarcom/dynamic-island/issues">Laporkan masalah</a></div></footer>
+<footer><div class="wrap">Made with Rust. <a href="https://github.com/muhakbarcom/dynamic-island/issues">Report a problem</a></div></footer>
 </body>
 </html>
