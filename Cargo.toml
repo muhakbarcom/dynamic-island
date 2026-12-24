@@ -1,0 +1,24 @@
+[package]
+name = "dynamic-island"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+windows-numerics = "0.3"
+
+[dependencies.windows]
+version = "0.62.2"
+features = [
+  "Win32_Foundation", "Win32_Graphics_Gdi", "Win32_Graphics_Dwm", "Win32_Graphics_Direct2D",
+  "Win32_Graphics_Direct2D_Common", "Win32_Graphics_DirectWrite", "Win32_Graphics_Dxgi_Common",
+  "Win32_UI_WindowsAndMessaging", "Win32_UI_Shell", "Win32_UI_HiDpi",
+  "Win32_System_LibraryLoader", "Win32_System_SystemInformation", "Win32_System_Com", "Win32_System_Threading", "Win32_System_Power", "Win32_UI_Accessibility", "Win32_UI_Shell_Common", "Win32_UI_Shell_PropertiesSystem", "Win32_Storage_EnhancedStorage", "Win32_Storage_Packaging_Appx", "Win32_System_Registry", "Win32_System_WinRT",
+  "Win32_Graphics_Imaging", "ApplicationModel", "Foundation_Collections", "Storage_Streams", "Media_Control", "UI_Notifications_Management",
+]
+
+[profile.release]
+opt-level = "s"
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = true
